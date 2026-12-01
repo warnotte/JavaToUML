@@ -116,12 +116,20 @@ Converts Java source code to JSON or JSON to UML diagrams.
                                (default: true)
 ```
 
-### Exemple 
+Two details of the syntax:
+- `-e` / `--exclude` takes **one class per option**: repeat it for each class (`-e Logger -e PropertyChangeSupport`). A comma-separated list is read as a single class name and excludes nothing.
+- The `--write*` options take their value **with `=`** (`--writeVariables=false`). Written as `--writeVariables false`, the `false` is read as an extra argument and the program only prints its usage.
+
+### Example
+
+The jar is the self-contained one built by Maven (`mvn package`): `target/JavaToUML-0.0.1-jar-with-dependencies.jar`.
 
 ```
-java -jar monprogramme.jar -m JAVATOJSON -i testDatas/set1 -o classes.json --exclude Logger,PropertyChangeSupport
-java -jar monprogramme.jar -m JSONTOUML -i classes.json -o uml_diagram.png --writeVariables false --writeMethods true --writeEnum false
+java -jar JavaToUML-0.0.1-jar-with-dependencies.jar -m JAVATOJSON -i testDatas/set1 -o classes.json -e Logger -e PropertyChangeSupport
+java -jar JavaToUML-0.0.1-jar-with-dependencies.jar -m JSONTOUML -i classes.json -o uml_diagram.png --writeVariables=false --writeMethods=true --writeEnum=false
 ```
+
+The second command writes `uml_diagram.png`, `uml_diagram.png.svg` and `uml_diagram.png.dot`.
 
 ## Authors
 Developed by Warnotte Renaud.
