@@ -100,7 +100,8 @@ mainUMLGenerator is the main class that can do everything in one place
 Usage: umlgen [-hV] [--writeEnum] [--writeMethods] [--writeVariables]
               [-i=<input>] -m=<mode> -o=<output> [-e=<excluded>]...
 Converts Java source code to JSON or JSON to UML diagrams.
-  -e, --exclude=<excluded>   [JAVATOJSON] Classes to exclude (comma separated)
+  -e, --exclude=<excluded>   [JAVATOJSON] Class to exclude, one per option:
+                               repeat -e for each class
   -h, --help                 Show this help message and exit.
   -i, --input=<input>        Input file (json if JSONTOUML) or directory
                                (javasources if JAVATOJSON)

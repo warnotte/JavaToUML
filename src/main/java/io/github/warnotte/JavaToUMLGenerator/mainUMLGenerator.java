@@ -12,7 +12,7 @@ import picocli.CommandLine.Option;
 description = "Converts Java source code to JSON or JSON to UML diagrams.")
 public class mainUMLGenerator implements Callable<Integer> {
 
-	// java -jar monprogramme.jar -m JAVATOJSON -i testDatas/set1 -o classes.json --exclude Logger,PropertyChangeSupport
+	// java -jar monprogramme.jar -m JAVATOJSON -i testDatas/set1 -o classes.json --exclude Logger --exclude PropertyChangeSupport
 	// java -jar monprogramme.jar -m JSONTOUML -i classes.json -o uml_diagram.png --writeVariables false --writeMethods true --writeEnum false
 
     @Option(names = {"-m", "--mode"}, description = "Mode: JAVATOJSON or JSONTOUML", required = true)
@@ -24,7 +24,7 @@ public class mainUMLGenerator implements Callable<Integer> {
     @Option(names = {"-o", "--output"}, description = "Output file (png if JSONTOUML or json if JAVATOJSON)", required = true)
     private String output;
 
-    @Option(names = {"-e", "--exclude"}, description = "[JAVATOJSON] Classes to exclude (comma separated)")
+    @Option(names = {"-e", "--exclude"}, description = "[JAVATOJSON] Class to exclude, one per option: repeat -e for each class")
     private Set<String> excluded = new HashSet<>();
 
     @Option(names = {"--writeVariables"}, description = "[JSONTOUML] Write variables in UML diagram (default: true)")
